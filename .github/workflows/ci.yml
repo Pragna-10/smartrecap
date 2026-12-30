@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend Test & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm --prefix backend ci
+      - run: npm --prefix backend run test
+      - run: npm --prefix backend run build
+
+  extension:
+    name: Extension Test & Build (Chrome & Edge)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - run: npm --prefix extension ci
+      - run: npx --prefix extension wxt prepare
+      - run: npm --prefix extension run test
+      - run: npm --prefix extension run typecheck
+      - run: npm --prefix extension run build
+      - run: npm --prefix extension run build:edge
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smartrecap-extension-builds
+          path: |
+            extension/.output/chrome-mv3
+            extension/.output/edge-mv3
