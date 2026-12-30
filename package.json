@@ -1,0 +1,17 @@
+{
+  "name": "smartrecap-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SmartRecap - AI Meeting Intelligence & Multilingual Notes Browser Extension",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:ext": "npm --prefix extension run dev",
+    "dev:ext:edge": "npm --prefix extension run dev:edge",
+    "build:backend": "npm --prefix backend run build",
+    "build:ext": "npm --prefix extension run build",
+    "build:ext:edge": "npm --prefix extension run build:edge",
+    "test:backend": "npm --prefix backend run test",
+    "test:ext": "npm --prefix extension run test",
+    "test": "npm --prefix backend run test && npm --prefix extension run test"
+  }
+}
