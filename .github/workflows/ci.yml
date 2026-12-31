@@ -24,6 +24,9 @@ jobs:
   extension:
     name: Extension Test & Build (Chrome & Edge)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,12 +34,12 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: extension/package-lock.json
-      - run: npm --prefix extension ci
-      - run: npx --prefix extension wxt prepare
-      - run: npm --prefix extension run test
-      - run: npm --prefix extension run typecheck
-      - run: npm --prefix extension run build
-      - run: npm --prefix extension run build:edge
+      - run: npm ci
+      - run: npx wxt prepare
+      - run: npm run test
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run build:edge
       - uses: actions/upload-artifact@v4
         with:
           name: smartrecap-extension-builds
